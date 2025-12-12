@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Conversão e ROI</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; background: #f8f8f8; }
+        header { background: #ffffff; padding: 20px; display: flex; justify-content: center; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        header img { height: 60px; }
+        h1 { text-align: center; color: #2c2c2c; margin-top: 20px; }
+        .card { background: #fff; padding: 20px; margin: 20px auto; border-radius: 12px; width: 90%; max-width: 600px; box-shadow: 0 4px 10px rgba(0,0,0,0.08); border-left: 6px solid #c3a24a; }
+        label { display: block; margin: 10px 0 5px; font-weight: bold; color: #333; }
+        input { width: 100%; padding: 12px; border-radius: 6px; border: 1px solid #ccc; font-size: 15px; }
+        button { padding: 14px 20px; border: none; background: #c3a24a; color: #fff; cursor: pointer; border-radius: 10px; font-size: 17px; width: 90%; max-width: 600px; display: block; margin: 10px auto; }
+        button:hover { background: #a98b3e; }
+        .result { font-weight: bold; margin-top: 10px; color: #2c2c2c; }
+    </style>
+</head>
+<body>
+    <header>
+        <img src="https://adveasy.com.br/wp-content/uploads/2023/01/result-3.svg" alt="AdvEasy Logo">
+    </header>
+    <h1>Calculadora de Leads, Investimento e ROI</h1>
+
+    <div class="card">
+        <h2>Quantidade de Leads</h2>
+        <label>Leads Quentes:</label>
+        <input type="number" id="quente" value="0">
+
+        <label>Leads Mornos:</label>
+        <input type="number" id="morno" value="0">
+
+        <label>Leads Frios:</label>
+        <input type="number" id="frio" value="0">
+    </div>
+
+    <div class="card">
+        <h2>Ticket Médio (R$)</h2>
+        <input type="number" id="ticket" value="500">
+    </div>
+
+    <button onclick="calcular()">Calcular</button>
+
+    <div id="resultado" class="card"></div>
+
+    <script>
+        function calcular() {
+            let quente = Number(document.getElementById('quente').value);
+            let morno = Number(document.getElementById('morno').value);
+            let frio = Number(document.getElementById('frio').value);
+            let ticket = Number(document.getElementById('ticket').value);
+
+            let contratosQuente = Math.floor(quente / 3);
+            let contratosMorno = Math.floor(morno / 5);
+            let contratosFrio = Math.floor(frio / 10);
+
+            let totalContratos = contratosQuente + contratosMorno + contratosFrio;
+
+            let creditos = quente * 3 + morno * 2 + frio;
+            let investimento = creditos * 10;
+
+            let receita = totalContratos * ticket;
+            let lucro = receita - investimento;
+            let roi = lucro / investimento;
+
+            document.getElementById('resultado').innerHTML = `
+                <h2>Resultados</h2>
+                <p class='result'>Contratos estimados: ${totalContratos}</p>
+                <p class='result'>Créditos necessários: ${creditos}</p>
+                <p class='result'>Investimento total: R$ ${investimento}</p>
+                <p class='result'>Receita estimada: R$ ${receita}</p>
+                <p class='result'>Lucro líquido: R$ ${lucro}</p>
+                <p class='result'>ROI: ${(roi * 100).toFixed(2)}%</p>
+                <hr>
+                <p><i>O jogo é volume. Resultado vem com consistência.</i></p>
+            `;
+        }
+    </script>
+</body>
+</html>
