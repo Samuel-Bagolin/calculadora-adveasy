@@ -36,6 +36,15 @@
     </div>
 
     <div class="card">
+        <h2>Plano</h2>
+        <label>Selecione o plano:</label>
+        <select id="plano" style="width:100%;padding:12px;border-radius:6px;border:1px solid #ccc;font-size:15px;">
+            <option value="mensal">Plano Mensal — R$165 (R$11 por crédito)</option>
+            <option value="anual">Plano Anual — R$1.188 (R$6,60 por crédito)</option>
+        </select>
+    </div>
+
+    <div class="card">
         <h2>Ticket Médio (R$)</h2>
         <input type="number" id="ticket" value="500">
     </div>
@@ -50,6 +59,9 @@
             let morno = Number(document.getElementById('morno').value);
             let frio = Number(document.getElementById('frio').value);
             let ticket = Number(document.getElementById('ticket').value);
+            let plano = document.getElementById('plano').value;
+
+            let custoCredito = plano === 'mensal' ? 11 : 6.6;
 
             let contratosQuente = Math.floor(quente / 3);
             let contratosMorno = Math.floor(morno / 5);
@@ -58,7 +70,7 @@
             let totalContratos = contratosQuente + contratosMorno + contratosFrio;
 
             let creditos = quente * 3 + morno * 2 + frio;
-            let investimento = creditos * 10;
+            let investimento = creditos * custoCredito;
 
             let receita = totalContratos * ticket;
             let lucro = receita - investimento;
@@ -68,7 +80,8 @@
                 <h2>Resultados</h2>
                 <p class='result'>Contratos estimados: ${totalContratos}</p>
                 <p class='result'>Créditos necessários: ${creditos}</p>
-                <p class='result'>Investimento total: R$ ${investimento}</p>
+                <p class='result'>Custo por crédito: R$ ${custoCredito.toFixed(2)}</p>
+                <p class='result'>Investimento total: R$ ${investimento.toFixed(2)}</p>
                 <p class='result'>Receita estimada: R$ ${receita}</p>
                 <p class='result'>Lucro líquido: R$ ${lucro}</p>
                 <p class='result'>ROI: ${(roi * 100).toFixed(2)}%</p>
